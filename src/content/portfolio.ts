@@ -54,8 +54,8 @@ export const site = {
   lastEntry: "May 12 2026",
   copyrightYear: "MMXXVI",
   resume: {
-    href: "/assets/Subash_Singh_Dhami_Resume.pdf",
-    filename: "Subash_Singh_Dhami_Resume.pdf",
+    href: "/assets/resume.pdf",
+    filename: "resume.pdf",
     label: "résumé / cv",
   },
 };
@@ -283,7 +283,7 @@ export const socials: SocialLink[] = [
   {
     key: "resume",
     label: "résumé",
-    href: "/assets/Subash_Singh_Dhami_Resume.pdf",
-    display: "Subash_Singh_Dhami_Resume.pdf",
+    href: "/assets/resume.pdf",
+    display: "resume.pdf",
   },
 ];

@@ -122,12 +122,9 @@ export function validateAll(values: {
 }
 
 // ---------- Live email deliverability check (AbstractAPI) ----------
-// Key is the same one used in subashsdhami.com.np. Vite would inline any
-// VITE_* env into the public bundle anyway, so there's no benefit to hiding
-// this behind import.meta.env — the key is rate-limited on AbstractAPI's
-// side and is intended for client-side use.
-
-const ABSTRACT_API_KEY = "REMOVED_KEY";
+// Optional. Vite inlines VITE_* values into the public bundle, so this key is
+// not secret. Without it, only the offline checks above run.
+const ABSTRACT_API_KEY = import.meta.env.VITE_ABSTRACT_API_KEY as string | undefined;
 
 export type EmailApiResult = {
   valid: boolean;
@@ -144,6 +141,8 @@ export async function checkEmailDeliverability(
   rate: RateRef,
   signal?: AbortSignal,
 ): Promise<EmailApiResult> {
+  if (!ABSTRACT_API_KEY) return { valid: true, reason: "no API key" };
+
   // Rate limit to ~1 call/sec per AbstractAPI's free plan.
   const now = Date.now();
   const wait = RATE_MS - (now - rate.current);

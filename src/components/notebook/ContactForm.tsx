@@ -8,8 +8,10 @@ import {
   validateMessage,
   validateName,
 } from "@/lib/contact-validation";
+import { site } from "@/content/portfolio";
 
-const FORM_ID = "xvggerej";
+// Optional. Without a form ID, submitting opens the visitor's email app.
+const FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID as string | undefined;
 
 type Status = "idle" | "checking" | "valid" | "invalid";
 
@@ -41,7 +43,7 @@ function StatusIcon({ status }: { readonly status: Status }) {
 }
 
 export function ContactForm() {
-  const [state, handleSubmit] = useForm(FORM_ID);
+  const [state, handleSubmit] = useForm(FORM_ID || "unset");
 
   const [name, setName] = useState("");
   const [nameError, setNameError] = useState("");
@@ -171,6 +173,13 @@ export function ContactForm() {
     }
     if (emailStatus === "checking" || emailStatus === "invalid") return;
 
+    if (!FORM_ID) {
+      const subject = encodeURIComponent(`Message from ${name}`);
+      const body = encodeURIComponent(`${message}\n\n${name} (${email})`);
+      window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+      return;
+    }
+
     void handleSubmit(e);
   }
 
@@ -210,7 +219,7 @@ export function ContactForm() {
           onChange={handleNameChange}
           aria-invalid={nameStatus === "invalid"}
           aria-describedby={nameError ? "cf-name-err" : undefined}
-          placeholder="e.g. Subash Singh Dhami"
+          placeholder="e.g. Maya Gurung"
         />
         {nameError && (
           <span id="cf-name-err" className="cform-err">
